@@ -1,14 +1,25 @@
-ackage main
+package main
+
 import "fmt"
 
-func main() {
-    priority := "Critical"
+func three() {
+	fmt.Println("3")
+}
 
-    if priority == "Critical" {
-        fmt.Println("Page on-call engineer NOW")
-    } else if priority == "High" {
-        fmt.Println("Add to current sprint")
-    } else {
-        fmt.Println("Add to backlog")
-    }
+func two() {
+	fmt.Println("2-start")
+	three()
+	fmt.Println("2-end")
+}
+
+func one() {
+	fmt.Println("1-start")
+	two()
+	fmt.Println("1-end")
+}
+
+func main() {
+	fmt.Println("Main-start")
+	one()
+	fmt.Println("Main-end")
 }
